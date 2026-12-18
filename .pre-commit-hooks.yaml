@@ -1,0 +1,6 @@
+- id: no-ros-distro-pixi-deps
+  name: no ros-<distro>-* pixi dependencies
+  description: Fails when a pixi.toml depends on a distro-specific ros-<distro>-<pkg> package.
+  entry: no-ros-distro-pixi-deps
+  language: python
+  files: (^|/)pixi\.toml$
