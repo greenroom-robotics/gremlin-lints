@@ -1,13 +1,18 @@
 import re
 import sys
-import tomllib
 from collections.abc import Iterator, Sequence
-from enum import StrEnum
+from enum import Enum
 from pathlib import Path
 from typing import Any, NamedTuple
 
 
-class RosDistro(StrEnum):
+if sys.version_info >= (3, 11):
+    import tomllib
+else:
+    import tomli as tomllib
+
+
+class RosDistro(str, Enum):
     HUMBLE = "humble"
     IRON = "iron"
     JAZZY = "jazzy"
@@ -23,7 +28,7 @@ class Offender(NamedTuple):
 
 
 DISTRO_DEP = re.compile(
-    rf"^ros-(?:{'|'.join(RosDistro)})-(?P<pkg>.+)$"
+    rf"^ros-(?:{'|'.join(d.value for d in RosDistro)})-(?P<pkg>.+)$"
 )
 DEPENDENCY_TABLE_SUFFIX = "dependencies"
 
